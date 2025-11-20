@@ -1,0 +1,12 @@
+{
+  "scan_id": "20251020_055117",
+  "timestamp": "2025-10-20T05:52:21.291203",
+  "scan_range": "2500000-2500100",
+  "statistics": {
+    "signatures_extracted": 0,
+    "nonce_reuse_cases": 0,
+    "keys_recovered": 0,
+    "recovery_rate": "0/0"
+  },
+  "recovered_keys": []
+}

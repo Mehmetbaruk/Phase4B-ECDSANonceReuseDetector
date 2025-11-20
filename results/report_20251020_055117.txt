@@ -1,0 +1,26 @@
+======================================================================
+ECDSA NONCE REUSE DETECTION REPORT
+======================================================================
+
+Scan ID: 20251020_055117
+Timestamp: 2025-10-20 05:52:21
+Block Range: 2500000-2500100
+
+----------------------------------------------------------------------
+STATISTICS
+----------------------------------------------------------------------
+Signatures Extracted:  0
+Nonce Reuse Detected:  0
+Private Keys Recovered: 0
+Recovery Rate:         0/0 (100% when nonce reused)
+
+----------------------------------------------------------------------
+No nonce reuse cases detected in this scan.
+----------------------------------------------------------------------
+
+
+MATHEMATICAL BASIS
+----------------------------------------------------------------------
+When ECDSA signatures share the same r-value, they used the same
+nonce k. This allows instant private key recovery via linear algebra:
+

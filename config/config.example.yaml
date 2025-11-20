@@ -1,0 +1,19 @@
+# ECDSA Nonce Reuse Detector - Example Configuration
+# Copy this to config.yaml and customize as needed
+
+api:
+  url: "https://blockstream.info/testnet/api"
+  timeout: 30
+
+database:
+  path: "data/signatures/signatures.db"
+
+scanning:
+  default_start_block: 2500000
+  default_end_block: 2510000
+
+safety:
+  testnet_only: true  # NEVER change this to false
+
+logging:
+  log_level: "INFO"

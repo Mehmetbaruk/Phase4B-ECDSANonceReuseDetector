@@ -1,0 +1,71 @@
+# ECDSA Nonce Reuse Detector Configuration
+# TESTNET ONLY - Mainnet operations blocked
+
+# Blockchain API Configuration
+api:
+  # Primary: Mempool.space (generally better rate limits)
+  url: "https://mempool.space/testnet/api"
+  
+  # Fallback APIs (tried in order if primary fails)
+  fallback_urls:
+    - "https://blockstream.info/testnet/api"
+  
+  timeout: 30
+  retry_attempts: 5
+  rate_limit_delay: 3.0  # seconds between requests (conservative)
+
+# Database Configuration
+database:
+  path: "data/signatures/signatures.db"
+  transactions_db: "data/signatures/transactions.db"
+  batch_size: 1000  # for bulk inserts
+
+# Scanning Configuration
+scanning:
+  # Default scan range (recent testnet blocks)
+  default_start_block: 2500000
+  default_end_block: 2510000
+  max_transactions_per_scan: 100000
+  
+# Performance Settings
+performance:
+  signature_extraction_batch: 100
+  collision_check_interval: 1000  # check every N signatures
+  max_memory_mb: 4096
+
+# Safety Controls (CRITICAL - DO NOT MODIFY)
+safety:
+  testnet_only: true
+  allowed_networks:
+    - "testnet"
+    - "testnet3"
+  blocked_networks:
+    - "mainnet"
+    - "bitcoin"
+  
+  # Testnet address prefixes
+  testnet_address_prefixes:
+    - "m"
+    - "n"
+    - "2"
+    - "tb1"
+  
+  # Testnet WIF prefix
+  testnet_wif_prefix: 0xef
+
+# Logging Configuration
+logging:
+  log_dir: "logs"
+  results_dir: "results"
+  log_level: "INFO"
+  log_format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  
+  # Evidence generation
+  generate_detailed_report: true
+  include_signatures: true
+  include_recovery_proof: true
+
+# Success Criteria
+success_criteria:
+  minimum_nonce_reuse_cases: 5
+  required_recovery_rate: 100  # percent
